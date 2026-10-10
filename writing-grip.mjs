@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
 const v=(...a)=>new T.Vector3(...a);
-// Tripod pose authored on the actual child mesh against the references in docs/writing-grip-2026-09-30.md.
+// Tripod pose authored on the actual child mesh against the references in docs/writing-grip-2026-10-10.md.
 // Local finger rotations retain the rig's segment lengths. Palm/shaft share the same rigid transform.
 const writingPose={
   "bones": {
@@ -41,22 +41,22 @@ const writingPose={
       0.9650141408079731
     ],
     "thumb_01_r": [
-      0.2814930956473807,
-      -0.5605334616365624,
-      -0.5642794074217279,
-      0.5367984877795914
+      0.25447196227657776,
+      -0.8069142335339992,
+      -0.43884295778865834,
+      0.3025727832583992
     ],
     "thumb_02_r": [
-      0.31821452221132207,
-      0.06962280489682203,
-      0.5454954259317164,
-      0.772222064910337
+      0.0429188999762262,
+      0.024349981083754434,
+      0.22727849548441645,
+      0.9725788050005983
     ],
     "thumb_03_r": [
-      0.14891066579825382,
-      -0.014003212725904669,
-      0.05352207273951015,
-      0.987301832853564
+      0.17728129774110374,
+      -0.010926872229950105,
+      0.039917767242284886,
+      0.9832896403364021
     ],
     "ring_01_r": [
       0.43956452209978375,

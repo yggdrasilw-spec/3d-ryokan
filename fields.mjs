@@ -2,7 +2,7 @@ import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {createCharacter} from './character-rig.mjs?v=20260925-4';
 import {fitModelToMeasurement} from './model-scale.mjs';
-import {writingGrip} from './writing-grip.mjs?v=20260930-3';
+import {writingGrip} from './writing-grip.mjs?v=20261010-2';
 import {walkPosition} from './field-navigation.mjs';
 import {fieldItems,animalCredits} from './field-data.mjs';
 const $=id=>document.getElementById(id),v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),canvas=$('world');

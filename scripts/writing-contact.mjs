@@ -27,5 +27,13 @@ export function writingContact(kid,{tip,axis}){
  const thumbBase=point('thumb_01_r'),thumbMCP=point('thumb_02_r'),thumbIP=point('thumb_03_r'),thumbTip=kid.bones.thumb_03_r.localToWorld(new T.Vector3(0,.016,0));
  const thumbOpening=thumbMCP.clone().sub(thumbBase).dot(across),thumbReturn=thumbTip.clone().sub(thumbIP).dot(across);
  const indexTip=kid.bones.index_03_r.localToWorld(new T.Vector3(0,.016,0)),indexCenterOffset=indexTip.sub(tip).dot(axis.clone().cross(upper).normalize());
- return {pulpVertices,pulpGap,pulpUpperDot,pulpFacingDot,fingerGap,crossings,thumbOpening,thumbReturn,indexCenterOffset};
+ // Use the rounded thumb pulp; the previous sample at vertex 2701 was on the nail side.
+ const thumbPad=vertices[2609].clone().lerp(vertices[2674],.5),thumbRadial=thumbPad.clone().sub(line.closestPointToPoint(thumbPad,true,v()));
+ const thumbPadGap=thumbRadial.length()-.0035,thumbPadBehind=pulp.clone().sub(thumbPad).dot(axis);
+ const thumbPadSideDot=thumbRadial.clone().normalize().dot(axis.clone().cross(upper).normalize());
+ const thumbPadFacingDot=-thumbRadial.normalize().dot(new T.Vector3(0,0,1).applyQuaternion(kid.bones.thumb_03_r.getWorldQuaternion(new T.Quaternion())));
+ const thumbIPNeutral=new T.Quaternion(.13781839358223974,-.012514416831873031,.039448878940941026,.9895924745631769);
+ const ipDelta=thumbIPNeutral.invert().multiply(kid.bones.thumb_03_r.quaternion).normalize();
+ const thumbIPBend=2*Math.atan2(ipDelta.x,ipDelta.w),thumbIPOffAxis=Math.hypot(ipDelta.y,ipDelta.z);
+ return {thumbIPBend,thumbIPOffAxis,pulpVertices,pulpGap,pulpUpperDot,pulpFacingDot,fingerGap,crossings,thumbOpening,thumbReturn,indexCenterOffset,thumbPadGap,thumbPadBehind,thumbPadSideDot,thumbPadFacingDot};
 }

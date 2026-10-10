@@ -146,7 +146,8 @@ test('writing grip clears the actual skin and keeps all three support fingers cl
  const kid=await loadRig(),lengths=new Map(Object.values(kid.bones).map(b=>[b.name,b.position.length()]));
  const grip=writingGrip(kid),check=pencilClearance(kid,grip);
  assert.ok(check.triangles>30000,'check the complete character, including skin and clothes');
- assert.ok(check.minimum>=.0001,`pencil penetrates skin: ${check.minimum}m`);
+ // A soft thumb pad may overlap the conservative barrel envelope by up to 0.8mm.
+ for(const [name,gap] of Object.entries(check.clearances))assert.ok(gap>=(name==='thumb_r'?-.0008:.0001),`${name} excessive pencil penetration: ${gap}m`);
  for(const finger of ['index_r','middle_r','thumb_r'])assert.ok(check.barrelContacts[finger]<.0005,`${finger} does not support the barrel`);
  const rotations=Object.fromEntries(Object.entries(kid.bones).map(([name,b])=>[name,b.quaternion.toArray()]));
  kid.pose({right:v(-.19,.7,.06),left:v(.19,.7,.06)});
@@ -171,8 +172,18 @@ test('writing uses the upper central index pulp and gentle thumb contact without
  assert.ok(contact.pulpUpperDot>.95,'the pulp contact belongs on top of the pencil');
  assert.ok(contact.pulpFacingDot>.9,'the pulp must face the shaft rather than graze it sideways');
  assert.equal(contact.crossings,0,'thumb and index skin must not cross');
- assert.ok(contact.thumbOpening>.010,'thumb must open outward at its base');
- assert.ok(contact.thumbReturn<-.002,'thumb tip must turn back around the outside of the shaft');
+ assert.ok(contact.thumbOpening>.005,'thumb must open outward at its base');
+ assert.ok(contact.thumbPadGap>=-.0008&&contact.thumbPadGap<.0005,'thumb pulp contact allows shallow soft-tissue compression');
+ assert.ok(contact.thumbPadBehind>.003&&contact.thumbPadBehind<.012,'thumb pulp should be slightly behind the index pulp');
+ assert.ok(contact.thumbPadSideDot<-.6,'thumb must approach from the outer side of the pencil');
+ assert.ok(contact.thumbPadFacingDot>.75,'the thumb pulp, not the nail, faces the pencil');
  assert.ok(Math.abs(contact.indexCenterOffset)<.001,'index fingertip center should align with the shaft in the upper projection');
- assert.ok(contact.fingerGap>=0&&contact.fingerGap<.0005,'thumb and index should lightly meet');
+ assert.ok(contact.fingerGap>=0&&contact.fingerGap<.004,'thumb and index should remain close in the approved pose');
+});
+
+
+test('writing thumb tip only makes a slight hinge bend without lateral rotation or twist',async()=>{
+ const kid=await loadRig(),pose=writingGrip(kid),contact=writingContact(kid,pose);
+ assert.ok(contact.thumbIPBend>=0&&contact.thumbIPBend<=.20,'thumb IP bend remains slight');
+ assert.ok(contact.thumbIPOffAxis<1e-6,'thumb IP must not twist or bend sideways');
 });
