@@ -4,7 +4,9 @@
 <body>
 <header><a class="brand" href="./"><span>◒</span> くらべるラボ</a><span class="edition">からだで感じる 3D</span><button id="calibrate" class="quiet">⌖ 実寸を調整</button></header>
 <main>
-<div class="intro"><div><span class="eyebrow">LITTLE DISCOVERIES / 02</span><h1 id="title">手に持つと、どのくらい？</h1><p id="subtitle">近づいて、持って、ぐっと見てみよう。</p></div><nav aria-label="体験を選ぶ"><button data-mode="desk" class="active">01　手に持つ</button><button data-mode="bath">02　おふろに入る</button><a href="fields.html?field=classroom">03　教室</a><a href="fields.html?field=outdoor">04　校庭と動物</a><a href="fields.html?field=micro">05　1cm・1mm</a><a href="classic.html">基本教材 ↗</a></nav></div>
+<div class="intro"><div><span class="eyebrow">LITTLE DISCOVERIES / 02</span><h1 id="title">手に持つと、どのくらい？</h1>
+<span data-edu-feedback="edu-app-53" data-edu-title="くらべるラボ — からだで感じる3D" data-edu-version="be3ab36"></span>
+<p id="subtitle">近づいて、持って、ぐっと見てみよう。</p></div><nav aria-label="体験を選ぶ"><button data-mode="desk" class="active">01　手に持つ</button><button data-mode="bath">02　おふろに入る</button><a href="fields.html?field=classroom">03　教室</a><a href="fields.html?field=outdoor">04　校庭と動物</a><a href="fields.html?field=micro">05　1cm・1mm</a><a href="classic.html">基本教材 ↗</a></nav></div>
 <div class="layout">
 <section id="stage" aria-label="3D体験"><canvas id="world" aria-label="3Dのキャラクターと身近なもの"></canvas><div id="loading">3Dの部屋を準備しています…</div><div class="stage-top"><span class="pill" id="viewBadge">● 同じ縮尺の3D空間</span><span class="pill">身長 130cm</span></div><div class="annotation" id="annotation">こんにちは。いっしょに くらべよう！</div><div class="viewbar"><button data-view="wide" class="active">全体を見る</button><button data-view="hand" id="handView">手元にズーム</button><button data-view="real" id="realView">実寸で見る</button><button id="home" title="カメラをもとにもどす" aria-label="カメラをもとにもどす">↺</button></div><div id="physicalScale" hidden><div id="scaleLine"></div><span>この線が 5cm · 定規で確認</span></div><div class="gesture" id="gesture">ドラッグで回転 · ホイールで近づく</div></section>
 <aside>
@@ -17,5 +19,7 @@
 <dialog id="quizDialog" aria-labelledby="quizQuestion"><button id="quizClose" class="close" aria-label="問題を閉じる">×</button><span class="step">単位の穴抜き <span id="quizProgress"></span></span><h2 id="quizQuestion"></h2><div id="quizAnswers"></div><p id="quizResult" role="status" aria-live="polite"></p><button id="quizShow" class="secondary">この教材を手に持つ</button><button id="quizNext" class="secondary">次の問題 →</button></dialog>
 <dialog id="calibration"><form method="dialog"><button class="close" aria-label="調整を閉じる">×</button></form><span class="eyebrow">REAL SIZE / 画面ごとの調整</span><h2>本物の定規で、5cmに合わせよう。</h2><p>下の線の両端を、実物の定規の0と5cmに合わせてください。スライダーで長さを調整できます。</p><div class="cal-scroll"><div id="calLine"><span>0</span><span>5cm</span></div></div><label for="calRange">線の長さ</label><input id="calRange" type="range" min="1.5" max="12" step="0.01" value="3.78"><div class="cal-buttons"><button id="calMinus">少し短く</button><button id="calPlus">少し長く</button></div><p class="subtle">画面だけでは物理的な大きさを自動判定できません。この画面・このブラウザ倍率で合わせてください。</p><button id="saveCal" class="primary">5cmに合わせた · この設定を使う</button><button id="clearCal" class="secondary">調整をリセットする</button></dialog>
 <script type="module" src="studio.js?v=20260925-5"></script><script>if(location.protocol==='file:'){document.getElementById('loading').innerHTML='3D版はローカルサーバーで開いてください。<br><a href="http://127.0.0.1:8317/app/">3D版を開く</a> · <a href="classic.html">基本教材を開く</a>';}</script>
+
+<script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body></html>
 
